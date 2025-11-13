@@ -1,0 +1,41 @@
+<div id="shopify-section-announcement" class="shopify-section">
+    <section id="section-announcement" data-section-id="announcement" data-section-type="announcement-bar">
+        <div class="AnnouncementBar">
+            <div class="AnnouncementBar__Wrapper">
+                <p class="AnnouncementBar__Content Heading"><span class="announcement" style="display: none;">Spend <span>$75</span> more and get free shipping!</span><span class="announcement active"><a href="/collections/hometown">20% off hometown w/ code PGH20</a></span></p>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        #section-announcement {
+            background: #cdcbcb;
+            color: #252525;
+        }
+    </style>
+
+    <script>
+        document.documentElement.style.setProperty('--announcement-bar-height', document.getElementById('shopify-section-announcement').offsetHeight + 'px');
+    </script>
+
+    <script>
+        const elements = document.querySelectorAll('span.announcement');
+        if (elements.length > 1) {
+            const toggle = (element, activate) => {
+                if (activate) {
+                    element.style.display = 'inline';
+                    element.classList.add('active');
+                } else {
+                    element.style.display = 'none';
+                    element.classList.remove('active');
+                }
+            }
+            setInterval(() => {
+                const next = document.querySelector('span.announcement:not(.active)');
+                const active = document.querySelector('span.announcement.active');
+                toggle(active, false);
+                toggle(next, true);
+            }, 5000);
+        }
+    </script>
+</div>
